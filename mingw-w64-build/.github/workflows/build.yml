@@ -42,6 +42,9 @@ jobs:
       - name: Build
         run: |
           ./mingw-w64-build --jobs 8 --keep-artifacts --tarball ./mingw-w64-toolchain-${{ matrix.name }}.tbz2 i686 x86_64
+      - name: Print Build Log on Error
+        if: failure()
+        run: tail -n100 $HOME/.mingw-w64-build-ng/build.log
       - name: SHA512
         run: |
           sha512sum -b ./mingw-w64-toolchain-${{ matrix.name }}.tbz2 >./mingw-w64-toolchain-${{ matrix.name }}.tbz2.sha512
