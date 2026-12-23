@@ -151,8 +151,9 @@ download_sources()
             "Hash verification failed; new: ${MINGW_W64_sha512sum}" \
             test "${MINGW_W64_sha512sum}" = "${MINGW_W64_TARBALL_SHA512}"
 
+        create_dir "$SRC_PATH/mingw-w64"
         execute "extract MinGW-w64 tarball" "" \
-            tar -xzf mingw-w64.tar.gz --one-top-level=mingw-w64/ --strip-components=1
+            tar -xzf "$SRC_PATH/mingw-w64.tar.gz" -C "$SRC_PATH/mingw-w64" --strip-components=1
     fi
 
     if [ ${USE_TARBALL_RELEASES} -eq 0 ]; then
@@ -169,8 +170,9 @@ download_sources()
             "Hash verification failed; new: ${BINUTILS_sha512sum}" \
             test "${BINUTILS_sha512sum}" = "${BINUTILS_TARBALL_SHA512}"
 
+        create_dir "$SRC_PATH/binutils"
         execute "extract Binutils tarball" "" \
-            tar -xzf binutils.tar.gz --one-top-level=binutils/ --strip-components=1
+            tar -xzf "$SRC_PATH/binutils.tar.gz" -C "$SRC_PATH/binutils" --strip-components=1
     fi
 
     if [ ${USE_TARBALL_RELEASES} -eq 0 ]; then
@@ -187,8 +189,9 @@ download_sources()
             "Hash verification failed; new: ${GCC_sha512sum}" \
             test "${GCC_sha512sum}" = "${GCC_TARBALL_SHA512}"
 
+        create_dir "$SRC_PATH/gcc"
         execute "extract GCC tarball" "" \
-            tar -xzf gcc.tar.gz --one-top-level=gcc/ --strip-components=1
+            tar -xzf "$SRC_PATH/gcc.tar.gz" -C "$SRC_PATH/gcc" --strip-components=1
     fi
 }
 
@@ -525,6 +528,9 @@ fi
 change_dir "$SRC_PATH/gcc"
 BUILD=$(sh "./config.guess")
 
+execute "" "failed to patch ./contrib/download_prerequisites" \
+    sed -i 's|http://gcc.gnu.org/pub/gcc/infrastructure/|https://gcc.gnu.org/pub/gcc/infrastructure/|g' \
+    ./contrib/download_prerequisites
 execute "" "failed to download GCC dependencies" \
     ./contrib/download_prerequisites
 
