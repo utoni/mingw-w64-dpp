@@ -58,6 +58,7 @@ CFLAGS := -Wall -Wextra -Wno-sign-compare -Wno-strict-aliasing \
 	-fno-builtin -ffreestanding \
 	-fno-stack-protector -mno-stack-arg-probe \
 	-I$(DPP_ROOT)/CRT -I$(DDK_INCLUDE_DIR) \
+	-D__INTRINSIC_DEFINED___cpuidex \
 	-D__INTRINSIC_DEFINED_InterlockedBitTestAndSet \
 	-D__INTRINSIC_DEFINED_InterlockedBitTestAndReset
 

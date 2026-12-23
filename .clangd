@@ -20,6 +20,7 @@ CompileFlags:
     - "-DNTDDI_VERSION=0x0A000000" # Win10
     - "-D_NTDDK_"
 
+    - "-D__INTRINSIC_DEFINED___cpuidex"
     - "-D__INTRINSIC_DEFINED_InterlockedBitTestAndSet"
     - "-D__INTRINSIC_DEFINED_InterlockedBitTestAndReset"
 
